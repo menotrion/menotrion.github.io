@@ -1,5 +1,3 @@
-@import url(fontawesome-all.min.css);
-@import url("https://fonts.googleapis.com/css?family=Source+Sans+Pro:300italic,600italic,300,600");
 
 /*
 	Dimension by HTML5 UP
@@ -141,7 +139,7 @@ input, select, textarea {
 
 	body, input, select, textarea {
 		color: #ffffff;
-		font-family: "Source Sans Pro", sans-serif;
+		font-family: "Source Sans 3", "Source Sans Pro", sans-serif;
 		font-weight: 300;
 		font-size: 1rem;
 		line-height: 1.65;
@@ -1668,10 +1666,79 @@ input, select, textarea {
     		position:relative;
     		height:0;
 	}
-	.videoWrapped iframe{
+	.videoWrapped iframe,
+	.videoWrapped .yt-facade{
     		left:0;
     		top:0;
     		height:100%;
     		width:100%;
     		position:absolute;
+	}
+
+/* Inline SVG icons (replace Font Awesome) */
+
+	.icon svg {
+		width: 1em;
+		height: 1em;
+		fill: currentColor;
+		vertical-align: -0.125em;
+	}
+
+	#header .logo .icon svg {
+		width: 2rem;
+		height: 2rem;
+		vertical-align: middle;
+	}
+
+/* Click-to-load YouTube */
+
+	.videoWrapped .yt-facade {
+		display: block;
+		border: 0;
+		padding: 0;
+		margin: 0;
+		height: 100%;
+		width: 100%;
+		position: absolute;
+		cursor: pointer;
+		background: #000 center / cover no-repeat;
+		box-shadow: none;
+		border-radius: 4px;
+	}
+
+	.videoWrapped .yt-facade:after {
+		content: "";
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: 68px;
+		height: 48px;
+		margin: -24px 0 0 -34px;
+		background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 48'><path d='M66.5 7.7a8.6 8.6 0 0 0-6-6C55.2.2 34 .2 34 .2s-21.2 0-26.5 1.5a8.6 8.6 0 0 0-6 6C0 13 0 24 0 24s0 11 1.5 16.3a8.6 8.6 0 0 0 6 6C12.8 47.8 34 47.8 34 47.8s21.2 0 26.5-1.5a8.6 8.6 0 0 0 6-6C68 35 68 24 68 24s0-11-1.5-16.3z' fill='%23f00'/><path d='M45 24 27 14v20' fill='%23fff'/></svg>") center / contain no-repeat;
+		opacity: 0.85;
+		transition: opacity 0.2s ease-in-out;
+	}
+
+	.videoWrapped .yt-facade:hover:after,
+	.videoWrapped .yt-facade:focus:after {
+		opacity: 1;
+	}
+
+	.videoWrapped .yt-facade .label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+	}
+
+	.intro-photo {
+		display: block;
+		margin: 0 auto 1rem auto;
+		max-width: 100%;
+		height: auto;
+	}
+
+	#intro .role {
+		text-align: center;
 	}
